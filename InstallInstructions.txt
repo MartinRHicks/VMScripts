@@ -1,0 +1,78 @@
+These instructions are to assist in configuring an Ubuntu Virtual machine.
+
+
+Install basic virtual machine
+===============================
+
+1	Create basic virtual machine for Ubuntu with 8GB of RAM
+2	Under advanced options make sure "Disable side channel mitigations for Hyper-V enabled hosts" is selected
+
+Once installed:
+
+1	Add any required shared folders
+2	Under VM Tools turn on time sync if required
+
+Install and Configure Applications
+==================================
+
+Clone VMScripts project on GITHUB
+
+Run the InstallWorkstation.sh shell script
+
+Add 2nd NIC
+===========
+
+Add a 2nd NIC to the virtual machine with host only networking.
+This is a virtual network on 192.168.6.* domain.
+Host PC is configured as 192.168.6.1
+
+Use system settings (GUI) to configure IP address
+
+Configure user settings
+=======================
+
+Configure global git options:
+
+$ git config --global user.email "MartinRogerHicks@gmail.com"
+$ git config --global user.name "Martin Hicks"
+
+Install C# Dev Kit in VSCode
+
+If we want Visual Studio Code to run under an X Server on host need to edit / create ~/.config/Code/User/settings.json
+
+If file does not exist then set to { "window.titleBarStyle": "native" } else add "window.titleBarStyle": "native" to properties
+
+Test
+----
+
+Node:
+
+$ node -v
+$ npm -v
+
+
+
+
+Networking
+==========
+
+VMNET0	Bridged
+VMNet1	Host-Only    192.168.6.0      128-254 DHCP
+VMNET8	NAT          192.168.111.0    128-254 DHCP
+
+Virtual Machine		              Description		    VMNet1		      VMNet8
+---------------		              -----------		    ------		      ------
+Host                              Home PC            	192.168.6.1       
+Ubuntu 26.04                      Ubuntu Development  	192.168.6.21      Yes
+
+
+When installing Windows 11 if no internet option not available:
+
+Press the “Shift + F10” keyboard shortcut to bring up command prompt
+
+	OOBE\BYPASSNRO
+
+To install .NET 3.5 on windows 10:
+
+	Mount ISO
+	DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /LimitAccess /Source:E:\sources\sxs
